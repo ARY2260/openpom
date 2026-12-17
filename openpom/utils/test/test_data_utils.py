@@ -42,8 +42,9 @@ def test_class_imbalance_ratio():
         'openpom/utils/test/assets/test_dataset_sample_7.csv'
     dataset = loader.create_dataset(inputs=[input_file])
     class_imbalance_ratio = get_class_imbalance_ratio(dataset=dataset)
-    assert class_imbalance_ratio == [1.0, 0.5, 0.5, 0.25, 0.5]
+    assert class_imbalance_ratio == [1.0, 2.0, 2.0, 4.0, 2.0]
     assert class_imbalance_ratio[0] == 1.0  # max count of 'fruity'
+    assert class_imbalance_ratio[3] == 4.0  # rarest label 'sweet' has the largest ratio
 
 
 def test_IS_split_train_test():

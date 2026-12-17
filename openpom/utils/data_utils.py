@@ -39,7 +39,13 @@ def get_class_imbalance_ratio(dataset: DiskDataset) -> List:
     df: pd.DataFrame = pd.DataFrame(dataset.y)
     class_counts: np.ndarray = df.sum().to_numpy()
     max_count: int = max(class_counts)
-    class_imbalance_ratio: List = (class_counts / max_count).tolist()
+    if (class_counts == 0).any():
+        print(Warning("Some tasks have no positive samples; their count is "
+                      "set to 1 to compute the imbalance ratio."))
+    # IRLbl = count of the most frequent label / count of the label:
+    # 1 for the most frequent label, greater than 1 for rarer labels.
+    class_imbalance_ratio: List = (
+        max_count / np.maximum(class_counts, 1)).tolist()
     return class_imbalance_ratio
 
 
